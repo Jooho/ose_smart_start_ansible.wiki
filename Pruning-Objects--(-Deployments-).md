@@ -1,3 +1,5 @@
+## Deployments
+
 **Description**
 
 - Prune all deployments whose deployment config no longer exists, status is complete or failed, and replica count is zero.
@@ -8,7 +10,7 @@
 
 - Do not prune any object that is younger than `<duration>` relative to the current time
 
-**Example**
+### Example
 1. Create Sample Application
 ~~~
 # oc new-app --template=cakephp-example
@@ -53,8 +55,7 @@ rollingParams:
 # oc get pod
 NAME                       READY     STATUS         RESTARTS   AGE
 cakephp-example-1-build    0/1       Completed      0          19m
-cakephp-example-3-lg231    1/1       Running        0          5m
-cakephp-example-5-deploy   0/1       Error          0          18s
+cakephp-example-1-lg231    1/1       Running        0          5m
 ~~~
 
 5. Deploy pod with latest version of DC
@@ -62,59 +63,66 @@ cakephp-example-5-deploy   0/1       Error          0          18s
 # oc deploy cakephp-example --latest
 ~~~
 
-6. See one more pod is created but it failed again
+6. See one more pod is created but it failed
 ~~~
 # oc get pod
 NAME                       READY     STATUS         RESTARTS   AGE
 cakephp-example-1-build    0/1       Completed      0          24m
-cakephp-example-3-lg231    1/1       Running        0          7m
-cakephp-example-5-deploy   0/1       Error          0          3m
-cakephp-example-6-deploy   0/1       Error          0          2m
+cakephp-example-1-lg231    1/1       Running        0          7m
+cakephp-example-2-deploy   0/1       Error          0          3m
 ~~~
 
-7. Check RC list
+7. Deploy pod with latest version of DC
+~~~
+# oc deploy cakephp-example --latest
+~~~
+
+8. See one more pod is created but it failed again
+~~~
+# oc get pod
+NAME                       READY     STATUS         RESTARTS   AGE
+cakephp-example-1-build    0/1       Completed      0          24m
+cakephp-example-1-lg231    1/1       Running        0          7m
+cakephp-example-2-deploy   0/1       Error          0          3m
+cakephp-example-3-deploy   0/1       Error          0          2m
+~~~
+
+9. Check RC list
 ~~~
 # oc get rc
 NAME                          DESIRED                                      CURRENT       AGE
-rc/cakephp-example-1          0                                            0             23m
+rc/cakephp-example-1          1                                            1             23m
 rc/cakephp-example-2          0                                            0             11m
-rc/cakephp-example-3          1                                            1             9m
-rc/cakephp-example-4          0                                            0             8m
-rc/cakephp-example-5          0                                            0             3m
-rc/cakephp-example-6          0                                            0             2m
+rc/cakephp-example-3          0                                            0             9m
 ~~~
 
 **Now, it is ready to test prune deployment resource**
 
-8. Dry run `oadm prune` command
+10. Dry run `oadm prune` command
 ~~~
 # oadm prune deployments --orphans --keep-complete=1 --keep-failed=1 --keep-younger-than=1m 
 Dry run enabled - no modifications will be made. Add --confirm to remove deployments
 NAMESPACE   NAME
-test        cakephp-example-1
-test        cakephp-example-5
-test        cakephp-example-4
+test        cakephp-example-2
 
 ~~~
-*==> Keep test/cakephp-example-1 (keep-complete), test/cakephp-example-6 (keep-fail)*
+*==> Keep test/cakephp-example-1 (keep-complete), test/cakephp-example-3 (keep-fail)*
 
 
-9. Execute `oadm prune` in real.
+11. Execute `oadm prune` in real.
 ~~~
 # oadm prune deployments --orphans --keep-complete=1 --keep-failed=1 --keep-younger-than=1m  --confirm
 NAMESPACE   NAME
-test        cakephp-example-1
-test        cakephp-example-5
-test        cakephp-example-4
+test        cakephp-example-2
 ~~~
 
-10.The other resources related with deployment are also cleaned.
+12.The other resources related with deployment are also cleaned.
 ~~~
 # oc get pod
 NAME                       READY     STATUS      RESTARTS   AGE
 cakephp-example-1-build    0/1       Completed   0          29m
-cakephp-example-3-lg231    1/1       Running     0          12m
-cakephp-example-6-deploy   0/1       Error       0          5m
+cakephp-example-1-lg231    1/1       Running     0          12m
+cakephp-example-3-deploy   0/1       Error       0          5m
 ~~~
 
 ## Reference
