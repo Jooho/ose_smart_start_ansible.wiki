@@ -79,4 +79,4 @@ build1-2   Docker    Binary    Complete   About an hour ago   4s
 
 
 ## Reference
-- https://docs.openshift.com/container-platform/3.3/admin_guide/pruning_resources.html
+- https://docs.openshift.com/container-platform/3.3/admin_guide/pruning_resources.html#pruning-builds
