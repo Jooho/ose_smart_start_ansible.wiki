@@ -27,7 +27,7 @@ kubeletArguments:
     - "2"
   maximum-dead-containers:
     - "100"
-~~~ac
+~~~
 
 ### Description
 - The minimum age that a container is eligible for garbage collection. The default is **1m** (one minute). Use **0** for no limit. Values for this setting can be specified using unit suffixes such as **h** for hour, **m** for minutes, **s** for seconds.
