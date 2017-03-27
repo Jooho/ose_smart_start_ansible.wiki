@@ -21,15 +21,20 @@ $ oadm prune images --prune-over-size-limit --confirm
 
 - Prune each image that exceeds the smallest https://docs.openshift.com/container-platform/3.3/admin_guide/limits.html#image-limits[limit] defined in the same project. This flag cannot be combined with `--keep-tag-revisions` nor `--keep-younger-than`.
 
-**Example**
+### Example
+1. Create a test project and folder
 ~~~
 # oc new-project fl
+# mkdir test; cd test
 
 # cat << EOF >Dockerfile 
 FROM rhel7.2
 RUN ls -al
 EOF
+~~~
 
+2. Create 2 buildConfig named build1,build2
+~~~
 # oc new-build --strategy=docker --binary=true --name=build1
     * A Docker build using binary input will be created
       * The resulting image will be pushed to image stream "build1:latest"
@@ -51,7 +56,10 @@ EOF
     imagestream "build2" created
     buildconfig "build2" created
 --> Success
+~~~
 
+3. For test, build twice with build1(BC) and build once with build2(BC).
+~~~
 # oc start-build build1 --from-dir=.
 Uploading directory "." as binary input for the build ...
 build "build1-1" started
@@ -63,7 +71,10 @@ build "build1-2" started
 # oc start-build build2 --from-dir=.
 Uploading directory "." as binary input for the build ...
 build "build2-1" started
+~~~
 
+4. Check the list of build,pod,is
+~~~
 # oc get build,pod,is
 NAME                TYPE                          FROM        STATUS     STARTED         DURATION
 builds/build1-1     Docker                        Binary      Complete   4 minutes ago   3s
@@ -76,14 +87,20 @@ po/build2-1-build   0/1                           Completed   0          4m
 NAME                DOCKER REPO                   TAGS        UPDATED
 is/build1           172.30.5.193:5000/fl/build1   latest      4 minutes ago
 is/build2           172.30.5.193:5000/fl/build2   latest      4 minutes ago
+~~~
 
+5. Check image with build1(BC) and build2(BC)
+~~~
 # oc get image|grep build1
 sha256:65a50c95d4dc96eb738e5b29a23dcea86fd681f7debc2e4b40684b0a12046adf   172.30.5.193:5000/fl/build1@sha256:65a50c95d4dc96eb738e5b29a23dcea86fd681f7debc2e4b40684b0a12046adf
 sha256:d4856b589ed72138e136fc19119a0d6342512157b2687084ae32ddbfccfe36f9   172.30.5.193:5000/fl/build1@sha256:d4856b589ed72138e136fc19119a0d6342512157b2687084ae32ddbfccfe36f9
 
 # oc get image|grep build2
 sha256:49bae8949a38a74f293bafafcc32dbb64ef3427a8aee09a1971c53c76790525b   172.30.5.193:5000/fl/build2@sha256:49bae8949a38a74f293bafafcc32dbb64ef3427a8aee09a1971c53c76790525b
+~~~
 
+6. (Dry-Run) Try to prune image expect latest one.
+~~~
 # oadm prune images --keep-tag-revisions=1 --keep-younger-than=1m
 Dry run enabled - no modifications will be made. Add --confirm to remove images
 Deleting references from image streams to images ...
@@ -97,13 +114,17 @@ fl/build1   sha256:d4856b589ed72138e136fc19119a0d6342512157b2687084ae32ddbfccfe3
 Deleting images from server ...
 IMAGE
 sha256:d4856b589ed72138e136fc19119a0d6342512157b2687084ae32ddbfccfe36f9
+~~~
 
+**==> Will delete fl/build1 because it is generated older than 1 min and there is second revision(fl/build1-2)**
 
-==> Will delete fl/build1 because it is generated older than 1 min and there is second revision(fl/build1-2)
-
-
+7. Clean image in real.
+~~
 # oadm prune images --keep-tag-revisions=1 --keep-younger-than=1m --confirm
+~~~
 
+8. Check the resources ( **No changes** )
+~~~
 # oc get build,pod,is
 NAME                TYPE                          FROM        STATUS     STARTED         DURATION
 builds/build1-1     Docker                        Binary      Complete   9 minutes ago   3s
@@ -116,12 +137,17 @@ po/build2-1-build   0/1                           Completed   0          9m
 NAME                DOCKER REPO                   TAGS        UPDATED
 is/build1           172.30.5.193:5000/fl/build1   latest      9 minutes ago
 is/build2           172.30.5.193:5000/fl/build2   latest      9 minutes ago
+~~~
 
+9. Check image with build1(BC)
+~~~
 # oc get image|grep build1
 sha256:65a50c95d4dc96eb738e5b29a23dcea86fd681f7debc2e4b40684b0a12046adf   172.30.5.193:5000/fl/build1@sha256:65a50c95d4dc96eb738e5b29a23dcea86fd681f7debc2e4b40684b0a12046adf
+~~~
+**==> Only image is deleted.**
 
-==> Only image is deleted.
-
+10. Prune builds
+~~~
 # oadm prune builds --orphans --keep-complete=1 --keep-younger-than=1m
 Dry run enabled - no modifications will be made. Add --confirm to remove builds
 NAMESPACE   NAME
@@ -130,7 +156,10 @@ fl          build1-1
 # oadm prune builds --orphans --keep-complete=1 --keep-younger-than=1m --confirm
 NAMESPACE   NAME
 fl          build1-1
+~~~
 
+11. Now buid/pod related with the build1(BC) are cleaned.
+~~~
 # oc get build,pod,is
 NAME                TYPE                          FROM        STATUS     STARTED          DURATION
 builds/build1-2     Docker                        Binary      Complete   11 minutes ago   3s
@@ -141,10 +170,7 @@ po/build2-1-build   0/1                           Completed   0          11m
 NAME                DOCKER REPO                   TAGS        UPDATED
 is/build1           172.30.5.193:5000/fl/build1   latest      11 minutes ago
 is/build2           172.30.5.193:5000/fl/build2   latest      11 minutes ago
-
-==>  builds,pod and is are deleted now
 ~~~
-
 
 ## Reference
 - https://docs.openshift.com/container-platform/3.3/admin_guide/pruning_resources.html
