@@ -119,7 +119,7 @@ sha256:d4856b589ed72138e136fc19119a0d6342512157b2687084ae32ddbfccfe36f9
 **==> Will delete fl/build1 because it is generated older than 1 min and there is second revision(fl/build1-2)**
 
 7. Clean image in real.
-~~
+~~~
 # oadm prune images --keep-tag-revisions=1 --keep-younger-than=1m --confirm
 ~~~
 
