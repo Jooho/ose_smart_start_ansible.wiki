@@ -10,3 +10,5 @@ $ oadm prune [builds|deployments|images] <options>
 ~~~
 
 
+[Prune Object ( builds )](https://github.com/Jooho/ose_smart_start_ansible/wiki/Pruning-Objects--(-Builds-))
+
