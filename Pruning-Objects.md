@@ -50,7 +50,7 @@ cakephp-example-1-build   0/1       Completed   0          13m
 cakephp-example-1-enf42   1/1       Running     0          11m
 ~~~
 
-3. Edit DeploymentConfig to trigger a new pod
+3. Edit DeploymentConfig to make new pod fail
 ~~~
 # oc edit dc cakephp-example
 ..
@@ -58,7 +58,7 @@ rollingParams:
       intervalSeconds: 1
       maxSurge: 25%
       maxUnavailable: 25%
-      timeoutSeconds: 10        <====( changed )
+      timeoutSeconds: 1        <====( changed )
       updatePeriodSeconds: 1
     type: Rolling
 
