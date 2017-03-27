@@ -173,4 +173,4 @@ is/build2           172.30.5.193:5000/fl/build2   latest      11 minutes ago
 ~~~
 
 ## Reference
-- https://docs.openshift.com/container-platform/3.3/admin_guide/pruning_resources.html
+- https://docs.openshift.com/container-platform/3.3/admin_guide/pruning_resources.html#pruning-images
