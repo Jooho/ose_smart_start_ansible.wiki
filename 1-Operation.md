@@ -2,7 +2,7 @@ Openshift is PaaS platform using Docker so there can be a lot of orphan resource
 
 Management Node Resources:
 - [Prone Objects ( build/deployment/image )](https://github.com/Jooho/ose_smart_start_ansible/wiki/Pruning-Objects)
-- Garbage Collections ( docker containers/images)
+- [Garbage Collections ( docker containers/images)](https://github.com/Jooho/ose_smart_start_ansible/wiki/Garbage-Collection)
 - Allocation Node Resources
 - OverCommit
 
