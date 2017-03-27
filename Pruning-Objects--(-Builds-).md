@@ -14,7 +14,8 @@ oadm prune builds --orphans --keep-complete=5 --keep-failed=1 --keep-younger-tha
 
 - Do not prune any object that is younger than `<duration>` relative to the current time. 
 
-**Example**
+### Example
+
 Description: It will create 2 builds using Dockerfile and try to prune old builds.
 
 1. Create new project  &  temp dir
