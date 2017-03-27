@@ -9,9 +9,9 @@ As an administrator, you can periodically prune older versions of objects from y
 $ oadm prune [builds|deployments|images] <options>
 ~~~
 
+## Detail Information
+- [Prune Object ( Builds )](https://github.com/Jooho/ose_smart_start_ansible/wiki/Pruning-Objects--(-Builds-))
 
-[Prune Object ( Builds )](https://github.com/Jooho/ose_smart_start_ansible/wiki/Pruning-Objects--(-Builds-))
+- [Prune Object ( Deployments )](https://github.com/Jooho/ose_smart_start_ansible/wiki/Pruning-Objects--(-Deployments-))
 
-[Prune Object ( Deployments )](https://github.com/Jooho/ose_smart_start_ansible/wiki/Pruning-Objects--(-Deployment-))
-
-[Prune Object ( Images )](https://github.com/Jooho/ose_smart_start_ansible/wiki/Pruning-Objects--(-Images-))
+- [Prune Object ( Images )](https://github.com/Jooho/ose_smart_start_ansible/wiki/Pruning-Objects--(-Images-))
