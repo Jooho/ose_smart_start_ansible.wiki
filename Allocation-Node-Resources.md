@@ -35,7 +35,27 @@ With the `resource-reserver.yaml` file in place, starting the node server also l
 To remove the resource-reserver pod, you can delete or move the `resource-reserver.yaml` file from the node configuration directory.
 
 
+#### For System Processes / Node Components
+Using config:
 
+
+
+
+|Setting	|Description|
+|---|---|
+|kube-reserved |Resources reserved for node components. Default is none.|
+|system-reserved|Resources reserved for the remaining system components. Default is none.|
+-----
+
+You can set these in the kubeletArguments section of the node configuration file (the /etc/origin/node/node-config.yaml file by default) using a set of <resource_type>=<resource_quantity> pairs (e.g., cpu=200m,memory=30G). Add the section if it does not already exist:
+
+~~~
+kubeletArguments:
+  kube-reserved:
+    - "cpu=200m,memory=30G"
+  system-reserved:
+    - "cpu=200m,memory=30G"
+~~~
 
 
 ### Reference
