@@ -1,6 +1,5 @@
 
 
-## Recommend
 
 ### Kernel Options
 |command|description|
@@ -18,7 +17,7 @@ kubeletArguments:
     - "cpu=200m,memory=2G"
 ~~~
 
-**Allocatable Calculation**
+### Allocatable Calculation
 ~~~
 capacity = 10 Gi
 eviction-threshold = 10 Gi * .05 = .5 Gi
