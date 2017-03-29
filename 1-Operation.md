@@ -19,3 +19,6 @@ TroubleShooting Tips:
 
 Frequent Issues:
 - OOM
+
+Recommend:
+ - [Infra](https://github.com/Jooho/ose_smart_start_ansible/wiki/Recommend-(-infra-))
