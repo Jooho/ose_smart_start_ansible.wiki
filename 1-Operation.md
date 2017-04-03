@@ -16,7 +16,9 @@ Monitor Resources:
 - Image/ImageStream 
 
 TroubleShooting Tips:
-- Deploy Debugging Image for Testing
+- Deploy Debugging Image(rhel-tool) : Test something from deployed container like normal webapp
+  - Can not resolve host name
+  - Check accessibility to other end point 
 
 Frequent Issues:
 - OOM
