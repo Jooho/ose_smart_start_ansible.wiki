@@ -4,6 +4,7 @@ Management Node Resources:
 - [Prone Objects ( build/deployment/image )](https://github.com/Jooho/ose_smart_start_ansible/wiki/Pruning-Objects)
 - [Garbage Collections ( docker containers/images)](https://github.com/Jooho/ose_smart_start_ansible/wiki/Garbage-Collection)
 - Allocation Node Resources
+- [Evict](https://github.com/Jooho/ose_smart_start_ansible/wiki/Eviction)
 - OverCommit
 
 Management Project Resources:
