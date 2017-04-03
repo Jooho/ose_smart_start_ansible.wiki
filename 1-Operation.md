@@ -16,7 +16,7 @@ Monitor Resources:
 - Image/ImageStream 
 
 TroubleShooting Tips:
-- Deploy Debugging Image(rhel-tool) : Test something from deployed container like normal webapp
+- [Deploy Debugging Image(rhel-tool)](https://github.com/Jooho/ose_smart_start_ansible/wiki/Deploy-Debugging-Image(rhel-tool)) : Test something from deployed container like normal webapp
   - Can not resolve host name
   - Check accessibility to other end point 
 
