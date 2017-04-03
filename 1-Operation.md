@@ -1,7 +1,7 @@
 Openshift is PaaS platform using Docker so there can be a lot of orphan resources such as dead containers, images so on. For operator perspective, this kind of garbage objects around nodes is not good news because it could affect system itself. Therefore, it needs to be monitored periodically. This doc will explain which features are needed and what is the best practice for Dev and Prod environment.
 
 Management Node Resources:
-- [Prone Objects ( build/deployment/image )](https://github.com/Jooho/ose_smart_start_ansible/wiki/Pruning-Objects)
+- [Prune Objects ( build/deployment/image )](https://github.com/Jooho/ose_smart_start_ansible/wiki/Pruning-Objects)
 - [Garbage Collections ( docker containers/images)](https://github.com/Jooho/ose_smart_start_ansible/wiki/Garbage-Collection)
 - Allocation Node Resources
 - [Evict](https://github.com/Jooho/ose_smart_start_ansible/wiki/Eviction)
